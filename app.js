@@ -78,7 +78,7 @@
           "title": "넌 감동이었어",
           "year": 2002,
           "url": "https://www.youtube.com/results?search_query=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EB%84%8C%20%EA%B0%90%EB%8F%99%EC%9D%B4%EC%97%88%EC%96%B4",
-          "note": "지나간 사랑의 눈부셨던 날들을 아프게 되새기는 이별 뒤의 고백."
+          "note": "지나간 사랑의 눈부신 순간을 뒤늦게 되새기는 이별의 고백."
       },
       {
           "kind": "음악",
@@ -86,7 +86,7 @@
           "title": "사랑한다는 흔한 말",
           "year": 2006,
           "url": "https://www.youtube.com/results?search_query=%EA%B9%80%EC%97%B0%EC%9A%B0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%EB%8A%94%20%ED%9D%94%ED%95%9C%20%EB%A7%90",
-          "note": "흔한 그 한마디를 끝내 전하지 못해 혼자 삭인 후회."
+          "note": "흔한 사랑한다는 말조차 못 한 채, 떠난 사람을 붙잡고 싶은 후회."
       },
       {
           "kind": "음악",
@@ -94,7 +94,7 @@
           "title": "이상기후",
           "year": 2022,
           "url": "https://www.youtube.com/results?search_query=%EA%B8%B0%EB%A6%AC%EB%B3%B4%EC%9D%B4%20%EC%9D%B4%EC%83%81%EA%B8%B0%ED%9B%84",
-          "note": "예고 없이 마음을 적시고 지나가는 감정을 변덕스러운 날씨에 빗댄 노래."
+          "note": "예고 없이 찾아와 마음을 적시고, 소나기처럼 지나가는 감정."
       },
       {
           "kind": "음악",
@@ -102,7 +102,7 @@
           "title": "좋은 사람",
           "year": 2002,
           "url": "https://www.youtube.com/results?search_query=%EB%B0%95%ED%9A%A8%EC%8B%A0%20%EC%A2%8B%EC%9D%80%20%EC%82%AC%EB%9E%8C",
-          "note": "곁을 지키는 다정한 친구로 머물며 홀로 삼키는 짝사랑."
+          "note": "헤어진 뒤에야 더 깊어진 사랑과, 용서를 구하는 사람의 바람."
       },
       {
           "kind": "음악",
@@ -110,7 +110,7 @@
           "title": "사랑한다 말해도",
           "year": 2014,
           "url": "https://www.youtube.com/results?search_query=%EA%B9%80%EB%8F%99%EB%A5%A0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%20%EB%A7%90%ED%95%B4%EB%8F%84",
-          "note": "함께 있어도 점점 아득해지는 눈빛과 침묵 속에 흩어지는 고백."
+          "note": "마주 보고도 닿지 않는 마음, 끝내 전해지지 않는 사랑의 말."
       },
       {
           "kind": "음악",
@@ -118,7 +118,7 @@
           "title": "화해",
           "year": 2023,
           "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%ED%99%94%ED%95%B4",
-          "note": "차가운 바람에 부서져도 어둠을 털어내고 다시 날아오르려는 다짐."
+          "note": "부러움과 상처를 안고도 낯선 곳으로 날아가 다시 피려는 사람."
       },
       {
           "kind": "음악",
@@ -126,7 +126,7 @@
           "title": "0+0",
           "year": 2025,
           "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%200%2B0",
-          "note": "아무것도 없는 둘이 마주 보고 만드는, 말하지 않아도 통하는 세계."
+          "note": "서로를 버리지 않겠다고 약속하며, 둘만의 낙원을 꿈꾸는 마음."
       },
       {
           "kind": "음악",
@@ -134,7 +134,7 @@
           "title": "입춘",
           "year": 2022,
           "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%9E%85%EC%B6%98",
-          "note": "얼어붙은 마음을 안고서라도 봄을 기다리며 건네는 첫인사."
+          "note": "얼어붙은 마음을 내밀며, 첫 봄 인사와 피어날 기회를 바라는 마음."
       },
       {
           "kind": "음악",
@@ -142,7 +142,7 @@
           "title": "사랑하게 될 거야",
           "year": 2023,
           "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%8C%20%EB%90%A0%20%EA%B1%B0%EC%95%BC",
-          "note": "모든 후회와 휘몰아침을 지나 끝내 끌어안겠다는 다짐."
+          "note": "상처와 후회를 지나, 용서하고 사랑하겠다고 다짐하는 마음."
       },
       {
           "kind": "음악",
@@ -150,7 +150,7 @@
           "title": "Somebody",
           "year": 2023,
           "url": "https://www.youtube.com/results?search_query=%EB%8F%84%EA%B2%BD%EC%88%98%20Somebody",
-          "note": "조용한 나까지 있는 그대로 알아봐 줄 누군가를 기다리는 마음."
+          "note": "느린 자기 방식까지 알아보고 곁에 서 줄 누군가를 바라는 마음."
       }
   ];
 
