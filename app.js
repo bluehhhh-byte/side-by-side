@@ -48,19 +48,110 @@
 
   // What inspired the story — listed after the afterword. 소설은 해설 영상, 영화는 예고편, 음악은 음원.
   const INSPIRATIONS = [
-    { kind: '드라마', by: '차영훈, 권혜주', title: '웰컴투 삼달리', year: 2023, url: 'https://www.youtube.com/results?search_query=%EC%9B%B0%EC%BB%B4%ED%88%AC%20%EC%82%BC%EB%8B%AC%EB%A6%AC%20%EC%98%88%EA%B3%A0%ED%8E%B8' },
-    { kind: '드라마', by: '유제원, 신하은', title: '갯마을 차차차', year: 2021, url: 'https://www.youtube.com/results?search_query=%EA%B0%AF%EB%A7%88%EC%9D%84%20%EC%B0%A8%EC%B0%A8%EC%B0%A8%20%EC%98%88%EA%B3%A0%ED%8E%B8' },
-    { kind: '소설', by: '김기창', title: '기후변화 시대의 사랑', year: 2021, url: 'https://www.youtube.com/results?search_query=%EA%B9%80%EA%B8%B0%EC%B0%BD%20%EA%B8%B0%ED%9B%84%EB%B3%80%ED%99%94%20%EC%8B%9C%EB%8C%80%EC%9D%98%20%EC%82%AC%EB%9E%91' },
-    { kind: '음악', by: '성시경', title: '넌 감동이었어', year: 2002, url: 'https://www.youtube.com/results?search_query=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EB%84%8C%20%EA%B0%90%EB%8F%99%EC%9D%B4%EC%97%88%EC%96%B4' },
-    { kind: '음악', by: '김연우', title: '사랑한다는 흔한 말', year: 2006, url: 'https://www.youtube.com/results?search_query=%EA%B9%80%EC%97%B0%EC%9A%B0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%EB%8A%94%20%ED%9D%94%ED%95%9C%20%EB%A7%90' },
-    { kind: '음악', by: '기리보이', title: '이상기후', year: 2022, url: 'https://www.youtube.com/results?search_query=%EA%B8%B0%EB%A6%AC%EB%B3%B4%EC%9D%B4%20%EC%9D%B4%EC%83%81%EA%B8%B0%ED%9B%84' },
-    { kind: '음악', by: '박효신', title: '좋은 사람', year: 2002, url: 'https://www.youtube.com/results?search_query=%EB%B0%95%ED%9A%A8%EC%8B%A0%20%EC%A2%8B%EC%9D%80%20%EC%82%AC%EB%9E%8C' },
-    { kind: '음악', by: '김동률', title: '사랑한다 말해도', year: 2014, url: 'https://www.youtube.com/results?search_query=%EA%B9%80%EB%8F%99%EB%A5%A0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%20%EB%A7%90%ED%95%B4%EB%8F%84' },
-    { kind: '음악', by: '한로로', title: '화해', year: 2023, url: 'https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%ED%99%94%ED%95%B4' },
-    { kind: '음악', by: '한로로', title: '0+0', year: 2025, url: 'https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%200%2B0' },
-    { kind: '음악', by: '한로로', title: '입춘', year: 2022, url: 'https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%9E%85%EC%B6%98' },
-    { kind: '음악', by: '한로로', title: '사랑하게 될 거야', year: 2023, url: 'https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%8C%20%EB%90%A0%20%EA%B1%B0%EC%95%BC' },
-    { kind: '음악', by: '도경수', title: 'Somebody', year: 2023, url: 'https://www.youtube.com/results?search_query=%EB%8F%84%EA%B2%BD%EC%88%98%20Somebody' }
+      {
+          "kind": "드라마",
+          "by": "차영훈, 권혜주",
+          "title": "웰컴투 삼달리",
+          "year": 2023,
+          "url": "https://www.youtube.com/results?search_query=%EC%9B%B0%EC%BB%B4%ED%88%AC%20%EC%82%BC%EB%8B%AC%EB%A6%AC%20%EC%98%88%EA%B3%A0%ED%8E%B8",
+          "note": "고향 제주에 남아 날씨를 예보하는 남자와, 서울에서 무너져 돌아온 여자."
+      },
+      {
+          "kind": "드라마",
+          "by": "유제원, 신하은",
+          "title": "갯마을 차차차",
+          "year": 2021,
+          "url": "https://www.youtube.com/results?search_query=%EA%B0%AF%EB%A7%88%EC%9D%84%20%EC%B0%A8%EC%B0%A8%EC%B0%A8%20%EC%98%88%EA%B3%A0%ED%8E%B8",
+          "note": "서울에서 바닷마을로 내려온 치과의사와, 마을 일이라면 모르는 게 없는 홍반장."
+      },
+      {
+          "kind": "소설",
+          "by": "김기창",
+          "title": "기후변화 시대의 사랑",
+          "year": 2021,
+          "url": "https://www.youtube.com/results?search_query=%EA%B9%80%EA%B8%B0%EC%B0%BD%20%EA%B8%B0%ED%9B%84%EB%B3%80%ED%99%94%20%EC%8B%9C%EB%8C%80%EC%9D%98%20%EC%82%AC%EB%9E%91",
+          "note": "뜨거워지는 세계에서도 여전히 누군가를 사랑하는 사람들의 이야기."
+      },
+      {
+          "kind": "음악",
+          "by": "성시경",
+          "title": "넌 감동이었어",
+          "year": 2002,
+          "url": "https://www.youtube.com/results?search_query=%EC%84%B1%EC%8B%9C%EA%B2%BD%20%EB%84%8C%20%EA%B0%90%EB%8F%99%EC%9D%B4%EC%97%88%EC%96%B4",
+          "note": "지나간 사랑의 눈부셨던 날들을 아프게 되새기는 이별 뒤의 고백."
+      },
+      {
+          "kind": "음악",
+          "by": "김연우",
+          "title": "사랑한다는 흔한 말",
+          "year": 2006,
+          "url": "https://www.youtube.com/results?search_query=%EA%B9%80%EC%97%B0%EC%9A%B0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%EB%8A%94%20%ED%9D%94%ED%95%9C%20%EB%A7%90",
+          "note": "흔한 그 한마디를 끝내 전하지 못해 혼자 삭인 후회."
+      },
+      {
+          "kind": "음악",
+          "by": "기리보이",
+          "title": "이상기후",
+          "year": 2022,
+          "url": "https://www.youtube.com/results?search_query=%EA%B8%B0%EB%A6%AC%EB%B3%B4%EC%9D%B4%20%EC%9D%B4%EC%83%81%EA%B8%B0%ED%9B%84",
+          "note": "예고 없이 마음을 적시고 지나가는 감정을 변덕스러운 날씨에 빗댄 노래."
+      },
+      {
+          "kind": "음악",
+          "by": "박효신",
+          "title": "좋은 사람",
+          "year": 2002,
+          "url": "https://www.youtube.com/results?search_query=%EB%B0%95%ED%9A%A8%EC%8B%A0%20%EC%A2%8B%EC%9D%80%20%EC%82%AC%EB%9E%8C",
+          "note": "곁을 지키는 다정한 친구로 머물며 홀로 삼키는 짝사랑."
+      },
+      {
+          "kind": "음악",
+          "by": "김동률",
+          "title": "사랑한다 말해도",
+          "year": 2014,
+          "url": "https://www.youtube.com/results?search_query=%EA%B9%80%EB%8F%99%EB%A5%A0%20%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%20%EB%A7%90%ED%95%B4%EB%8F%84",
+          "note": "함께 있어도 점점 아득해지는 눈빛과 침묵 속에 흩어지는 고백."
+      },
+      {
+          "kind": "음악",
+          "by": "한로로",
+          "title": "화해",
+          "year": 2023,
+          "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%ED%99%94%ED%95%B4",
+          "note": "차가운 바람에 부서져도 어둠을 털어내고 다시 날아오르려는 다짐."
+      },
+      {
+          "kind": "음악",
+          "by": "한로로",
+          "title": "0+0",
+          "year": 2025,
+          "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%200%2B0",
+          "note": "아무것도 없는 둘이 마주 보고 만드는, 말하지 않아도 통하는 세계."
+      },
+      {
+          "kind": "음악",
+          "by": "한로로",
+          "title": "입춘",
+          "year": 2022,
+          "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%9E%85%EC%B6%98",
+          "note": "얼어붙은 마음을 안고서라도 봄을 기다리며 건네는 첫인사."
+      },
+      {
+          "kind": "음악",
+          "by": "한로로",
+          "title": "사랑하게 될 거야",
+          "year": 2023,
+          "url": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%8C%20%EB%90%A0%20%EA%B1%B0%EC%95%BC",
+          "note": "모든 후회와 휘몰아침을 지나 끝내 끌어안겠다는 다짐."
+      },
+      {
+          "kind": "음악",
+          "by": "도경수",
+          "title": "Somebody",
+          "year": 2023,
+          "url": "https://www.youtube.com/results?search_query=%EB%8F%84%EA%B2%BD%EC%88%98%20Somebody",
+          "note": "조용한 나까지 있는 그대로 알아봐 줄 누군가를 기다리는 마음."
+      }
   ];
 
   // Signs and inscriptions quoted in the text → bold
@@ -410,17 +501,19 @@
   // Afterword blocks, each a paginatable item; the inspiration list is one block so it stays on a single page
   const AFTERWORD_ITEMS = AFTERWORD_PARAS.map((t) => t === '*' ? '<p class="novel-para credits-para credits-break">＊</p>' : `<p class="novel-para credits-para">${escapeHtml(t)}</p>`);
   const SIGNATURE_HTML = (AFTERWORD_SIGNATURE ? `<p class="novel-para credits-para credits-signature">${escapeHtml(AFTERWORD_SIGNATURE)}</p>` : '') + '<div class="credits-top credits-end-bottom"><span class="credits-end-mark">끝</span></div>';
-  const INSPIRATIONS_HTML = '<div class="credits-refs"><p class="credits-ref-head">이 이야기에 영감을 준 것들</p>' +
-    INSPIRATIONS.map((r, i) => `<p class="credits-ref"><a href="${r.url}" target="_blank" rel="noopener"><span class="ref-no">${i + 1}.</span> <span class="ref-kind">(${r.kind})</span> ${escapeHtml(r.by)}, 〈${escapeHtml(r.title)}〉 ${r.year ? `<span class="ref-year">(${r.year})</span>` : ''}</a></p>`).join('') +
-    '</div>';
+  // One item per entry so a long list can run onto a second page; each entry may carry a one-line note
+  const INSPIRATION_ITEMS = ['<p class="credits-ref-head">이 이야기에 영감을 준 것들</p>'].concat(
+    INSPIRATIONS.map((r, i) => `<p class="credits-ref${r.note ? ' has-note' : ''}"><a href="${r.url}" target="_blank" rel="noopener"><span class="ref-no">${i + 1}.</span> <span class="ref-kind">(${r.kind})</span> ${escapeHtml(r.by)}, 〈${escapeHtml(r.title)}〉 ${r.year ? `<span class="ref-year">(${r.year})</span>` : ''}</a>${r.note ? `<span class="credits-ref-note">${escapeHtml(r.note)}</span>` : ''}</p>`));
+  const INSPIRATIONS_HTML = '<div class="credits-refs">' + INSPIRATION_ITEMS.join('') + '</div>';
   const creditsItemHtml = (html) => html;
 
   // Each inspiration line stays on one line: shrink the font until it fits (phones are narrow)
   function fitRefLines(root) {
     root.querySelectorAll('.credits-ref').forEach((p) => {
+      const link = p.querySelector('a') || p;
       let size = 13;
       p.style.fontSize = size + 'px';
-      while (p.scrollWidth > p.clientWidth && size > 9) { size -= 0.5; p.style.fontSize = size + 'px'; }
+      while (link.getBoundingClientRect().width > p.clientWidth && size > 9) { size -= 0.5; p.style.fontSize = size + 'px'; }
     });
   }
 
@@ -499,7 +592,7 @@
     // Signature is the tail: it never sits alone, the last paragraph moves with it if needed
     fillPages(measureBody, maxBodyHeight, AFTERWORD_ITEMS, creditsItemHtml, CREDITS_TOP_HTML, SIGNATURE_HTML).forEach((pg) => pushCredits(pg, 0));
     // Inspirations always open a fresh page, with the back-to-cover button beneath
-    fillPages(measureBody, maxBodyHeight, [INSPIRATIONS_HTML], creditsItemHtml, '', creditsBottomHtml(true)).forEach((pg) => pushCredits(pg, AFTERWORD_ITEMS.length));
+    fillPages(measureBody, maxBodyHeight, INSPIRATION_ITEMS, creditsItemHtml, '', creditsBottomHtml(true)).forEach((pg) => pushCredits(pg, AFTERWORD_ITEMS.length));
     measureBody.classList.remove('credits-page');
     state.pages = pages;
     state.chapterStartPages = chapterStartPages;
