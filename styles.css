@@ -183,6 +183,19 @@ html[data-theme="starlight"] #starfieldCanvas { opacity: 1; }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
 
+.library-back-link {
+  position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: 16px; z-index: 38;
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--accent-line); border-radius: 999px;
+  background: var(--surface-glass); color: var(--text-secondary); text-decoration: none;
+  font-family: var(--font-ui); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em;
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.library-back-link:hover, .library-back-link:focus-visible {
+  color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+}
+.library-back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .book-stage {
   position: relative; width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;

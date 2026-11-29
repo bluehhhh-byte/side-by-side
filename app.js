@@ -1697,6 +1697,9 @@
     el.btnTtsClose.addEventListener('click', ttsClose);
     document.querySelectorAll('[data-voice-select]').forEach((btn) => btn.addEventListener('click', () => setTtsVoice(btn.getAttribute('data-voice-select'))));
 
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="back-to-library"]')) saveReadingProgress();
+    });
     window.addEventListener('beforeunload', () => { cancelSpeechInternal(); });
 
     let resizeTimer = null;
