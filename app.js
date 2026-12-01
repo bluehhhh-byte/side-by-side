@@ -14,7 +14,11 @@
   'use strict';
 
   const STORAGE_KEY_SETTINGS = 'side_by_side_settings_v1';
-  const RESTART_READING = new URLSearchParams(window.location.search).get('restart') === '1';
+  const URL_PARAMS = new URLSearchParams(window.location.search);
+  const RESTART_READING = URL_PARAMS.get('restart') === '1';
+  // 서재 차례에서 장 제목을 누르면 ?ch=N 으로 들어온다
+  const START_CHAPTER = parseInt(URL_PARAMS.get('ch') || '', 10) || 0;
+  const libraryHref = () => { const a = document.querySelector('.library-back-link'); return (a && a.getAttribute('href')) || '/books/'; };
   const STORAGE_KEY_PROGRESS = 'side_by_side_progress_v1';
   const STORAGE_KEY_BOOKMARKS = 'side_by_side_bookmarks_v1';
 
@@ -343,6 +347,12 @@
   // 1. Settings & storage
   // =========================================================================
   function loadSavedSettings() {
+    // 리더에서 테마를 고른 적이 없으면 서재의 종이/먹색(없으면 기기 설정)을 따른다
+    try {
+      const lib = localStorage.getItem('library_theme_v1');
+      const light = lib ? lib === 'paper' : !(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      if (light) state.theme = 'paper';
+    } catch (e) {}
     try {
       const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
       if (raw) {
@@ -512,6 +522,7 @@
       <div class="credits-bottom">
         <span class="credits-sign">나란히 · 2026. 11. 15.</span>
         ${withButton ? '<button type="button" class="btn-open-book btn-back-cover" data-action="back-to-cover">처음으로 돌아가기</button>' : ''}
+        <a class="btn-open-book btn-back-cover btn-to-library" href="${escapeHtml(libraryHref())}" data-action="back-to-library">서재로 돌아가기</a>
       </div>`;
   // Afterword blocks, each a paginatable item; the inspiration list is one block so it stays on a single page
   const AFTERWORD_ITEMS = AFTERWORD_PARAS.map((t) => t === '*' ? '<p class="novel-para credits-para credits-break">＊</p>' : `<p class="novel-para credits-para">${escapeHtml(t)}</p>`);
@@ -1069,7 +1080,7 @@
   // 7. Audiobook (pre-rendered neural voice) with Web Speech fallback
   // =========================================================================
   const audiobook = { available: false, cues: null, audio: new Audio(), chapterId: 0, paraIndex: -1, ticking: false };
-  audiobook.audio.preload = 'auto';
+  audiobook.audio.preload = 'metadata'; // 장 파일 전체를 미리 받지 않고 재생할 때 받는다
 
   async function initAudiobook() {
     audiobook.available = false;
@@ -1119,7 +1130,8 @@
     if (!cue) { ttsFinish(); return; }
     const a = audiobook.audio;
     const t = paraIndex < 0 ? 0 : (cue.starts[Math.min(paraIndex, cue.starts.length - 1)] || 0);
-    const src = `audio/${state.ttsVoice}/ch${chapterId}.mp3`;
+    // cues가 바뀌면(다시 녹음) 주소도 바뀌어 옛 음성 캐시를 쓰지 않는다
+    const src = `audio/${state.ttsVoice}/ch${chapterId}.mp3?v=${cue.starts.length}-${Math.round((cue.starts[cue.starts.length - 1] || 0) * 1000)}`;
     const needLoad = audiobook.chapterId !== chapterId || !a.src || !a.src.endsWith(src);
     audiobook.chapterId = chapterId;
     audiobook.paraIndex = paraIndex;
@@ -1526,10 +1538,35 @@
   // =========================================================================
   // 9. Events
   // =========================================================================
+  let overlayReturnFocus = null;
+  function openOverlay(panel, focusEl) {
+    overlayReturnFocus = document.activeElement;
+    panel.classList.remove('hidden');
+    el.drawerBackdrop.classList.remove('hidden');
+    setTimeout(() => (focusEl || panel).focus(), 30);
+  }
+  function trapOverlayFocus(e) {
+    if (e.key !== 'Tab') return;
+    const panel = [el.settingsPanel, el.tocDrawer].find((p) => !p.classList.contains('hidden'));
+    if (!panel) return;
+    const items = Array.from(panel.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')).filter((n) => n.offsetParent !== null && !n.closest('.hidden'));
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   function closeOverlays() {
+    const wasOpen = !el.tocDrawer.classList.contains('hidden') || !el.settingsPanel.classList.contains('hidden');
     el.tocDrawer.classList.add('hidden');
     el.settingsPanel.classList.add('hidden');
     el.drawerBackdrop.classList.add('hidden');
+    if (wasOpen) {
+      // 여는 버튼은 덱과 함께 숨으므로, 보이지 않으면 덱을 여는 별 버튼으로 돌려보낸다
+      const back = overlayReturnFocus && overlayReturnFocus.offsetParent !== null && !overlayReturnFocus.closest('.hidden') ? overlayReturnFocus : document.getElementById('orb');
+      if (back && back.focus) back.focus();
+      overlayReturnFocus = null;
+    }
   }
 
   function checkSavedProgressToast() {
@@ -1618,6 +1655,7 @@
     // Keyboard
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeOverlays(); hideDeck(); return; }
+      trapOverlayFocus(e);
       if (state.mode !== 'flip') return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); nextPage(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
@@ -1628,8 +1666,7 @@
       renderTocList(); renderBookmarkList(); updateIndicators();
       hideDeck();
       el.settingsPanel.classList.add('hidden');
-      el.tocDrawer.classList.remove('hidden');
-      el.drawerBackdrop.classList.remove('hidden');
+      openOverlay(el.tocDrawer, el.btnCloseToc);
     });
     el.btnCloseToc.addEventListener('click', closeOverlays);
     el.drawerBackdrop.addEventListener('click', closeOverlays);
@@ -1648,8 +1685,7 @@
     el.btnOpenSettings.addEventListener('click', () => {
       hideDeck();
       el.tocDrawer.classList.add('hidden');
-      el.settingsPanel.classList.remove('hidden');
-      el.drawerBackdrop.classList.remove('hidden');
+      openOverlay(el.settingsPanel, el.btnCloseSettings);
     });
     el.btnCloseSettings.addEventListener('click', closeOverlays);
 
@@ -1734,7 +1770,13 @@
     updateIndicators();
     bindEvents();
     initAudiobook();
-    checkSavedProgressToast();
+    if (START_CHAPTER && state.chapterStartPages[START_CHAPTER] !== undefined) {
+      if (state.mode === 'scroll') scrollToChapter(START_CHAPTER);
+      else { state.currentPageIndex = state.chapterStartPages[START_CHAPTER]; renderCurrentPage(false); updateIndicators(); }
+      const url = new URL(window.location.href);
+      url.searchParams.delete('ch');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } else checkSavedProgressToast();
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => { if (state.mode === 'flip') preservePositionAndRepaginate(); });

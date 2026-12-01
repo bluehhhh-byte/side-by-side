@@ -471,6 +471,7 @@ html[data-theme="sepia"] .cover-title, html[data-theme="paper"] .cover-title, ht
 .credits-bottom { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding: 26px 0 6px; margin-top: auto; }
 .credits-sign { font-family: var(--font-reader); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--text-muted); }
 .btn-back-cover { padding: 11px 30px; padding-left: calc(30px + 0.14em); font-size: 0.84rem; }
+.btn-to-library { display: inline-block; text-decoration: none; text-align: center; }
 
 /* ==========================================================================
    Flip layer
@@ -692,8 +693,8 @@ html[data-theme="sepia"] .cover-title, html[data-theme="paper"] .cover-title, ht
    Audiobook capsule (top)
    ========================================================================== */
 .audio-capsule {
-  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-  width: min(460px, 92%);
+  position: absolute; top: 12px; left: calc(50% + 48px); transform: translateX(-50%);
+  width: min(460px, calc(92% - 96px));
   background: var(--surface-glass);
   backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--accent-line); border-radius: 999px;
