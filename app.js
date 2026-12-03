@@ -1541,6 +1541,16 @@
   // =========================================================================
   // 9. Events
   // =========================================================================
+  // 목차 창의 제목은 한 줄: 글자 크기를 줄여 들어가게 하고, 그래도 넘치면 말줄임(...)
+  function fitTocTitles() {
+    document.querySelectorAll('#tocList .toc-chap-title').forEach((t) => {
+      t.style.fontSize = '';
+      t.title = t.textContent.trim();
+      let size = parseFloat(getComputedStyle(t).fontSize);
+      const floor = Math.min(size, 11);
+      while (t.scrollWidth > t.clientWidth + 0.5 && size > floor) { size -= 0.5; t.style.fontSize = size + 'px'; }
+    });
+  }
   let overlayReturnFocus = null;
   function openOverlay(panel, focusEl) {
     overlayReturnFocus = document.activeElement;
@@ -1670,6 +1680,7 @@
       hideDeck();
       el.settingsPanel.classList.add('hidden');
       openOverlay(el.tocDrawer, el.btnCloseToc);
+      fitTocTitles();
     });
     el.btnCloseToc.addEventListener('click', closeOverlays);
     el.drawerBackdrop.addEventListener('click', closeOverlays);

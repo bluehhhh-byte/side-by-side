@@ -909,3 +909,12 @@ html[data-theme="sepia"], html[data-theme="paper"], html[data-theme="dawn"] { --
 .who-hw { color: var(--c-hw); }
 .who-jw { color: var(--c-jw); }
 .who-mj { color: var(--c-mj); }
+
+/* 좁은 화면: 목차 창을 넓히고 아이콘·여백을 줄여 장 제목이 한 줄에 더 많이 들어가게 */
+@media (max-width: 420px) {
+  .drawer { width: min(340px, 94vw); }
+  .drawer-body { padding: 8px 6px; }
+  .toc-item { padding: 9px 8px; gap: 8px; }
+  .toc-motif { width: 26px; height: 26px; }
+  .toc-page-num { font-size: 0.68rem; }
+}
