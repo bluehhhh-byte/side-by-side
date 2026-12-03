@@ -159,6 +159,9 @@
       }
   ];
 
+  // 주요 인물은 이름 색을 달리한다 (나머지 등장인물은 기본색)
+  const SPEAKER_KEYS = { 해원: 'hw', 'TV 속 해원': 'hw', 지운: 'jw', 민재: 'mj' };
+
   // Signs and inscriptions quoted in the text → bold
   const SIGN_TEXTS = ['0+0: 아무것도 안 사도 됨. 대신 사장 있음.', '(충전도 됨.)', '내일 곡성: 맑음.', '강지운: 맑음.', '니가 안 물어봐서, 내가 먼저 말할게.', '소규모 산지 마을 산사태 조기경보 — 예보 격자 밖의 사람들.'];
   function paraHtml(text) {
@@ -170,7 +173,7 @@
     if (sm) return `<span class="scene-head">${html}</span>` + (SCENE_IMAGES[sm[1]] ? `<img class="scene-img" src="${SCENE_IMAGES[sm[1]]}" alt="" width="1600" height="900" loading="lazy">` : '');
     const lm = text.match(/^(화면|회상 몽타주|회상|다시 현재)(?: — | (?=\(S#))/);
     if (lm) return `<span class="sc-insert"><span class="sc-badge">${lm[1]}</span>${html.slice(escapeHtml(lm[0]).length)}</span>`;
-    return html.replace(/^([^:<(]{1,24}?)(?: \(([^)]+)\))? : /, (m, who, tag) => `<span class="who">${who}</span>` + (tag ? `<span class="who-tag">${tag}</span>` : ''));
+    return html.replace(/^([^:<(]{1,24}?)(?: \(([^)]+)\))? : /, (m, who, tag) => `<span class="who${SPEAKER_KEYS[who.trim()] ? ' who-' + SPEAKER_KEYS[who.trim()] : ''}">${who}</span>` + (tag ? `<span class="who-tag">${tag}</span>` : ''));
   }
 
   // Line-art motif per chapter (64×64, stroke = currentColor)

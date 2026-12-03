@@ -902,3 +902,10 @@ p.novel-para:has(> .who) { display: flow-root; }
 /* 제사 네 줄 간격을 똑같이, 조금 촘촘하게 */
 .cover-epigraph { line-height: 1.5; }
 .cover-epigraph .epigraph-gap { margin-top: 0; }
+
+/* 인물 이름 색: 해원(주황 붉은) · 지운(푸른) · 민재(초록) · 그 밖의 인물은 기본색 */
+:root { --c-hw: #ffa08c; --c-jw: #8fc4ff; --c-mj: #a6d99a; }
+html[data-theme="sepia"], html[data-theme="paper"], html[data-theme="dawn"] { --c-hw: #b8452f; --c-jw: #1f5fae; --c-mj: #3f7d4e; }
+.who-hw { color: var(--c-hw); }
+.who-jw { color: var(--c-jw); }
+.who-mj { color: var(--c-mj); }
