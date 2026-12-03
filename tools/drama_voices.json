@@ -1,0 +1,33 @@
+{
+  "_설명": "오디오 드라마판 목소리 배정. 성별·나이가 원고에 밝혀진 인물(해원·지운·민재·은지 선배·아버지·아빠·어머니·박씨 할매·할머니)은 그대로, 성별이 원고에 없는 조연(선배·옆자리 캐스터·이장·부장·직원·작가·보도국장·미영 선배·PD·진영 선배·예보관·옆자리 선배·손님)은 나이·직책을 보고 임의 배정(작가 확인 대상).",
+  "narrator": {"voice": "ko-KR-HyunsuMultilingualNeural", "rate": "-6%", "pitch": "-8Hz"},
+  "screen":   {"voice": "ko-KR-HyunsuMultilingualNeural", "rate": "+8%", "pitch": "+12Hz"},
+  "fallback": {"voice": "ko-KR-InJoonNeural", "rate": "+0%", "pitch": "+0Hz"},
+  "aliases": {"TV 속 해원": "해원"},
+  "speakers": {
+    "해원":   {"voice": "ko-KR-SunHiNeural", "rate": "+2%", "pitch": "+4Hz"},
+    "지운":   {"voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-4Hz"},
+    "민재":   {"voice": "ko-KR-InJoonNeural", "rate": "+8%", "pitch": "+12Hz"},
+    "선배":   {"voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-6Hz"},
+    "은지 선배": {"voice": "ko-KR-SunHiNeural", "rate": "+4%", "pitch": "+10Hz"},
+    "미영 선배": {"voice": "ko-KR-SunHiNeural", "rate": "+0%", "pitch": "-2Hz"},
+    "진영 선배": {"voice": "ko-KR-InJoonNeural", "rate": "+0%", "pitch": "+4Hz"},
+    "옆자리 선배": {"voice": "ko-KR-InJoonNeural", "rate": "+4%", "pitch": "+8Hz"},
+    "옆자리 캐스터": {"voice": "ko-KR-SunHiNeural", "rate": "+6%", "pitch": "+14Hz"},
+    "아버지": {"voice": "ko-KR-InJoonNeural", "rate": "-12%", "pitch": "-16Hz"},
+    "아빠":   {"voice": "ko-KR-InJoonNeural", "rate": "-6%", "pitch": "-10Hz"},
+    "어머니": {"voice": "ko-KR-SunHiNeural", "rate": "-8%", "pitch": "-8Hz"},
+    "박씨 할매": {"voice": "ko-KR-SunHiNeural", "rate": "-14%", "pitch": "-14Hz"},
+    "할머니": {"voice": "ko-KR-SunHiNeural", "rate": "-12%", "pitch": "-12Hz"},
+    "이장":   {"voice": "ko-KR-InJoonNeural", "rate": "-10%", "pitch": "-14Hz"},
+    "부장":   {"voice": "ko-KR-InJoonNeural", "rate": "+2%", "pitch": "-8Hz"},
+    "보도국장": {"voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-12Hz"},
+    "작가":   {"voice": "ko-KR-SunHiNeural", "rate": "+0%", "pitch": "+6Hz"},
+    "PD":     {"voice": "ko-KR-InJoonNeural", "rate": "+4%", "pitch": "+2Hz"},
+    "직원":   {"voice": "ko-KR-SunHiNeural", "rate": "+4%", "pitch": "+2Hz"},
+    "예보관": {"voice": "ko-KR-InJoonNeural", "rate": "+0%", "pitch": "+6Hz"},
+    "손님":   {"voice": "ko-KR-InJoonNeural", "rate": "+6%", "pitch": "-2Hz"},
+    "TV 뉴스 소리": {"voice": "ko-KR-HyunsuMultilingualNeural", "rate": "+8%", "pitch": "+12Hz"},
+    "자막":   {"voice": "ko-KR-HyunsuMultilingualNeural", "rate": "+8%", "pitch": "+12Hz"}
+  }
+}
