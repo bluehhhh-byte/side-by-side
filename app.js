@@ -18,7 +18,7 @@
   const RESTART_READING = URL_PARAMS.get('restart') === '1';
   // 서재 차례에서 장 제목을 누르면 ?ch=N 으로 들어온다
   const START_CHAPTER = parseInt(URL_PARAMS.get('ch') || '', 10) || 0;
-  const libraryHref = () => { const a = document.querySelector('.library-back-link'); return (a && a.getAttribute('href')) || '/books/'; };
+  const libraryHref = () => { const a = document.querySelector('.drawer-library-link'); return (a && a.getAttribute('href')) || '/books/'; };
   const STORAGE_KEY_PROGRESS = 'side_by_side_progress_v1';
   const STORAGE_KEY_BOOKMARKS = 'side_by_side_bookmarks_v1';
 
@@ -1000,8 +1000,7 @@
     return `
       <li class="toc-item" data-chapter-id="${chapterId}">
         <span class="toc-motif">${motif}</span>
-        <div class="toc-item-left"><span class="toc-chap-num">${num}</span><span class="toc-chap-title">${escapeHtml(title)}</span></div>
-        <span class="toc-page-num">${right}</span>
+        <div class="toc-item-left"><span class="toc-chap-num">${num}</span><span class="toc-chap-title">${escapeHtml(title)}</span><span class="toc-page-num">${right}</span></div>
       </li>`;
   }
 

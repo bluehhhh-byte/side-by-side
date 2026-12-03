@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261203-onevoice" />
+  <link rel="stylesheet" href="styles.css?v=20261203-toc2" />
 </head>
 <body>
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
@@ -30,7 +30,6 @@
   </div>
 
   <main id="appShell" class="app-shell">
-    <a class="library-back-link" href="/books/#naranhi" aria-label="서재로 돌아가기" data-action="back-to-library">← 서재</a>
     <!-- Book -->
     <div id="bookStage" class="book-stage">
       <div id="bookViewport" class="book-viewport">
@@ -147,6 +146,7 @@
         <span>덱의 책갈피 버튼을 눌러 마음에 드는 페이지를 간직해 보세요.</span>
       </div>
     </div>
+    <a class="drawer-library-link" href="/books/#naranhi" data-action="back-to-library">← 서재로 돌아가기</a>
   </aside>
 
   <!-- Settings sheet -->
@@ -210,8 +210,8 @@
   </section>
 
   <!-- bump ?v= on every release so cached copies (Pages serves max-age=600) are bypassed -->
-  <script src="novel-data.js?v=20261203-onevoice"></script>
-  <script src="season-fx.js?v=20261203-onevoice"></script>
-  <script src="app.js?v=20261203-onevoice"></script>
+  <script src="novel-data.js?v=20261203-toc2"></script>
+  <script src="season-fx.js?v=20261203-toc2"></script>
+  <script src="app.js?v=20261203-toc2"></script>
 </body>
 </html>

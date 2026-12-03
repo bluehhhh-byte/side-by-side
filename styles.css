@@ -693,8 +693,8 @@ html[data-theme="sepia"] .cover-title, html[data-theme="paper"] .cover-title, ht
    Audiobook capsule (top)
    ========================================================================== */
 .audio-capsule {
-  position: absolute; top: 12px; left: calc(50% + 48px); transform: translateX(-50%);
-  width: min(460px, calc(92% - 96px));
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: min(460px, 92%);
   background: var(--surface-glass);
   backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--accent-line); border-radius: 999px;
@@ -918,3 +918,8 @@ html[data-theme="sepia"], html[data-theme="paper"], html[data-theme="dawn"] { --
   .toc-motif { width: 26px; height: 26px; }
   .toc-page-num { font-size: 0.68rem; }
 }
+
+/* 목차 줄: 쪽수를 제목 아래 줄로 내려 제목이 전체 폭을 쓴다 / 서재로 돌아가기는 목차 창 맨 아래 */
+.toc-item-left .toc-page-num { display: block; font-size: 0.7rem; line-height: 1.3; margin-top: 1px; }
+.drawer-library-link { display: block; flex-shrink: 0; margin: 4px 12px calc(12px + env(safe-area-inset-bottom, 0px)); padding: 11px 12px; text-align: center; border: 1px solid var(--accent-line); border-radius: 10px; color: var(--text-secondary); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+.drawer-library-link:hover, .drawer-library-link:focus-visible { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
