@@ -268,12 +268,20 @@
   }
 
   const $ = (id) => document.getElementById(id);
+
+  // 두쪽 보기: PC처럼 넓고 마우스를 쓰는 화면에서만, 책넘김 모드일 때 왼쪽·오른쪽 두 쪽을 나란히 보인다
+  const spreadMQ = window.matchMedia ? window.matchMedia('(min-width: 1000px) and (min-height: 560px) and (pointer: fine)') : null;
+  const isSpread = () => state.mode === 'flip' && !!(spreadMQ && spreadMQ.matches);
+  // 두쪽의 왼쪽 쪽 번호: 0(표지 단독), 그다음은 1–2, 3–4 … 식으로 짝을 맞춘다
+  const spreadStart = (i) => (i <= 0 ? 0 : (i % 2 === 1 ? i : i - 1));
+
   const el = {
     html: document.documentElement,
     metaThemeColor: $('metaThemeColor'),
     starCanvas: $('starfieldCanvas'),
     bookViewport: $('bookViewport'),
     currentPage: $('currentPage'),
+    spreadRight: $('spreadRight'),
     pageRibbon: $('pageRibbon'),
     flipLayer: $('flipLayer'),
     flipCard: $('flipCard'),
@@ -584,8 +592,10 @@
     const novel = window.NOVEL_DATA;
     if (!novel || !novel.chapters) return;
 
+    el.bookViewport.classList.toggle('spread', isSpread());
     const rect = el.bookViewport.getBoundingClientRect();
-    el.measureBox.style.width = (rect.width || Math.min(560, window.innerWidth)) + 'px';
+    const pageW = rect.width ? (isSpread() ? rect.width / 2 : rect.width) : Math.min(560, window.innerWidth);
+    el.measureBox.style.width = pageW + 'px';
     el.measureBox.style.height = (rect.height || window.innerHeight) + 'px';
 
     const pages = [buildCoverPageObject()];
@@ -659,35 +669,82 @@
   // 3. Rendering & flip
   // =========================================================================
   let renderedHtml = '';
+  let renderedRightHtml = '';
+  function bindPageButtons(root) {
+    const openBtn = root.querySelector('[data-action="open-first-chapter"]');
+    if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); turnToPage(1, 'forward'); });
+    const backBtn = root.querySelector('[data-action="back-to-cover"]');
+    if (backBtn) backBtn.addEventListener('click', (e) => { e.stopPropagation(); turnToPage(0, 'backward'); });
+  }
+
   // animate=false lands the page in its settled state (used when flipping back to a page already seen)
   function renderCurrentPage(animate = true) {
+    const spread = isSpread();
+    if (spread) state.currentPageIndex = spreadStart(state.currentPageIndex);
     const page = state.pages[state.currentPageIndex];
     if (!page) return;
+    const rightPage = spread ? state.pages[state.currentPageIndex + 1] : null;
     const html = buildFullPageHtml(state.currentPageIndex);
-    if (html !== renderedHtml) { // same markup → leave the DOM alone so entrance animations run only once
+    const rightHtml = rightPage ? buildFullPageHtml(state.currentPageIndex + 1) : '';
+    if (html !== renderedHtml || rightHtml !== renderedRightHtml) { // same markup → leave the DOM alone so entrance animations run only once
       renderedHtml = html;
+      renderedRightHtml = rightHtml;
       el.currentPage.innerHTML = html;
       el.currentPage.classList.toggle('no-enter', !animate);
       if (page.type === 'credits') fitRefLines(el.currentPage);
-
-      const openBtn = el.currentPage.querySelector('[data-action="open-first-chapter"]');
-      if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); turnToPage(1, 'forward'); });
-      const backBtn = el.currentPage.querySelector('[data-action="back-to-cover"]');
-      if (backBtn) backBtn.addEventListener('click', (e) => { e.stopPropagation(); turnToPage(0, 'backward'); });
+      bindPageButtons(el.currentPage);
+      if (el.spreadRight) {
+        el.spreadRight.innerHTML = rightHtml;
+        el.spreadRight.classList.toggle('empty', !rightHtml);
+        if (rightHtml) bindPageButtons(el.spreadRight);
+      }
     }
 
     updateIndicators();
     saveReadingProgress();
   }
 
+  // 두쪽 보기에서 지금 화면에 있는 문단들(왼쪽 → 오른쪽 순서)
+  function pageParaNodes() {
+    const left = Array.from(el.currentPage.querySelectorAll('p.novel-para'));
+    const right = isSpread() && el.spreadRight ? Array.from(el.spreadRight.querySelectorAll('p.novel-para')) : [];
+    return left.concat(right);
+  }
+
+  // 다음·이전으로 넘길 때 도착할 쪽 번호 (넘길 곳이 없으면 -1)
+  function nextTarget() {
+    const cur = state.currentPageIndex;
+    const last = state.pages.length - 1;
+    if (cur >= last) return -1;
+    const t = isSpread() ? (cur === 0 ? 1 : Math.min(last, cur + 2)) : cur + 1;
+    const landing = isSpread() ? spreadStart(t) : t;
+    return landing > cur ? t : -1;
+  }
+  function prevTarget() {
+    const cur = state.currentPageIndex;
+    if (cur <= 0) return -1;
+    return isSpread() ? (cur <= 1 ? 0 : cur - 2) : cur - 1;
+  }
+
   function turnToPage(targetIndex, directionOverride, onCompleteCallback) {
     if (state.isFlipping) return;
-    const clamped = Math.max(0, Math.min(state.pages.length - 1, targetIndex));
+    let clamped = Math.max(0, Math.min(state.pages.length - 1, targetIndex));
+    if (isSpread()) clamped = spreadStart(clamped);
     if (clamped === state.currentPageIndex) { if (onCompleteCallback) onCompleteCallback(); return; }
 
     const direction = directionOverride || (clamped > state.currentPageIndex ? 'forward' : 'backward');
     const isManualTurnDuringTts = !onCompleteCallback && state.ttsStatus === 'playing';
     if (isManualTurnDuringTts) ttsHold();
+
+    if (isSpread()) { // 두쪽은 넘김 애니메이션 없이 바로 펼친다
+      state.currentPageIndex = clamped;
+      renderCurrentPage(true);
+      updateIndicators();
+      saveReadingProgress();
+      if (onCompleteCallback) onCompleteCallback();
+      else if (isManualTurnDuringTts) ttsResumeOnCurrentPage();
+      return;
+    }
 
     const oldHtml = buildFullPageHtml(state.currentPageIndex);
     const newHtml = buildFullPageHtml(clamped);
@@ -724,8 +781,8 @@
     }, 520);
   }
 
-  const nextPage = () => { if (state.currentPageIndex < state.pages.length - 1) turnToPage(state.currentPageIndex + 1, 'forward'); };
-  const prevPage = () => { if (state.currentPageIndex > 0) turnToPage(state.currentPageIndex - 1, 'backward'); };
+  const nextPage = () => { const t = nextTarget(); if (t >= 0) turnToPage(t, 'forward'); };
+  const prevPage = () => { const t = prevTarget(); if (t >= 0) turnToPage(t, 'backward'); };
 
   // =========================================================================
   // 4. Scroll mode
@@ -1224,7 +1281,7 @@
     const apply = () => {
       const page = state.pages[state.currentPageIndex];
       if (!page || page.type !== 'content') return;
-      const node = el.currentPage.querySelectorAll('p.novel-para')[i - page.startParaIndex];
+      const node = pageParaNodes()[i - page.startParaIndex];
       if (node) node.classList.add('tts-reading-active');
     };
     if (idx === state.currentPageIndex) apply();
@@ -1303,9 +1360,10 @@
 
   function ttsAdvancePage() {
     clearTtsHighlight();
-    if (state.currentPageIndex < state.pages.length - 1) {
+    const t = nextTarget();
+    if (t >= 0) {
       state.ttsParaOffset = 0;
-      turnToPage(state.currentPageIndex + 1, 'forward', () => { if (state.ttsStatus === 'playing') speakCurrentParagraph(); });
+      turnToPage(t, 'forward', () => { if (state.ttsStatus === 'playing') speakCurrentParagraph(); });
     } else {
       ttsFinish();
     }
@@ -1320,7 +1378,7 @@
     if (page.type === 'credits') { ttsFinish(); return; }
     if (page.type === 'chapter') { state.ttsStatus = 'playing'; updateTtsUi(); speakText(`${page.chapterNumber}. ${page.chapterSubtitle}.`, ttsAdvancePage); return; }
 
-    const paraNodes = el.currentPage.querySelectorAll('p.novel-para');
+    const paraNodes = pageParaNodes();
     if (state.ttsParaOffset >= paraNodes.length) { ttsAdvancePage(); return; }
     const text = (paraNodes[state.ttsParaOffset].textContent || '').trim();
     if (!text) { state.ttsParaOffset++; speakCurrentParagraph(); return; }
@@ -1457,7 +1515,7 @@
     const page = state.pages[state.currentPageIndex];
     if (!page || page.type !== 'content') return null;
     const stack = document.elementsFromPoint(e.clientX, e.clientY) || [];
-    return stack.find((n) => n.matches && n.matches('#currentPage p.novel-para')) || null;
+    return stack.find((n) => n.matches && n.matches('#currentPage p.novel-para, #spreadRight p.novel-para')) || null;
   }
 
   function updateTtsUi() {
@@ -1620,11 +1678,11 @@
     // Page zones — while the audiobook capsule is open, tapping a paragraph reads from there
     const zoneClick = (fallback) => (e) => {
       // The zone overlay sits above the page, so cover/credits buttons underneath get the tap forwarded
-      const btn = (document.elementsFromPoint(e.clientX, e.clientY) || []).find((n) => n.matches && n.matches('#currentPage [data-action], #currentPage a[href]'));
+      const btn = (document.elementsFromPoint(e.clientX, e.clientY) || []).find((n) => n.matches && n.matches('#currentPage [data-action], #currentPage a[href], #spreadRight [data-action], #spreadRight a[href]'));
       if (btn) { btn.click(); return; }
       const para = paragraphUnderPointer(e);
       if (para) {
-        ttsFromPageParagraph(Array.from(el.currentPage.querySelectorAll('p.novel-para')).indexOf(para));
+        ttsFromPageParagraph(pageParaNodes().indexOf(para));
         return;
       }
       fallback();

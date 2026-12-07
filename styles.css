@@ -227,6 +227,16 @@ html[data-theme="starlight"] #starfieldCanvas { opacity: 1; }
   background: var(--spine-shadow); z-index: 15; pointer-events: none;
 }
 
+/* 두쪽 보기 (PC, app.js의 isSpread): 가운데를 기준으로 두 쪽을 나란히 */
+.spread-right { display: none; }
+.book-viewport.spread { display: flex; width: min(1180px, 100%); }
+.book-viewport.spread > .current-page,
+.book-viewport.spread > .spread-right { display: flex; flex: 1 1 0; width: 50%; min-width: 0; height: 100%; }
+.book-viewport.spread > .spread-right.empty { display: none; }
+.book-viewport.spread > .current-page { box-shadow: inset -26px 0 28px -24px rgba(0, 0, 0, 0.28); }
+.book-viewport.spread > .spread-right { box-shadow: inset 26px 0 28px -24px rgba(0, 0, 0, 0.28); }
+.app-shell:has(.book-viewport.spread) { max-width: 1200px; }
+
 .book-viewport::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 14;
   background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
